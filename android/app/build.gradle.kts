@@ -204,6 +204,12 @@ dependencies {
     // Kotlinx Serialization
     implementation(libs.kotlinx.serialization.json)
 
+    // OkHttp SSE (for Claude AI streaming)
+    implementation(libs.okhttp.sse)
+
+    // Encrypted SharedPreferences
+    implementation(libs.androidx.security.crypto)
+
     // Coil
     implementation(libs.coil.compose)
 

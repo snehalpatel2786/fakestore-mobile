@@ -3,6 +3,7 @@ package com.fakestore.app.ui.navigation
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
@@ -39,6 +40,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fakestore.app.data.repository.ICartRepository
+import com.fakestore.app.ui.screens.ai.AskAIScreen
 import com.fakestore.app.ui.screens.auth.LoginScreen
 import com.fakestore.app.ui.screens.auth.RegisterScreen
 import com.fakestore.app.ui.screens.cart.CartScreen
@@ -62,6 +64,7 @@ sealed class Screen(val route: String, val title: String) {
     data object Login : Screen("login", "Login")
     data object Register : Screen("register", "Register")
     data object OrderHistory : Screen("order_history", "Order History")
+    data object AskAI : Screen("ask_ai", "Ask AI")
     data object Checkout : Screen("checkout", "Checkout")
     data object ProductDetail : Screen("product_detail/{productId}", "Product Detail") {
         fun createRoute(productId: Int) = "product_detail/$productId"
@@ -85,6 +88,7 @@ class NavViewModel @Inject constructor(
 private val bottomNavItems = listOf(
     BottomNavItem(Screen.Home, Icons.Default.Home, "Home", "nav_home"),
     BottomNavItem(Screen.Search, Icons.Default.Search, "Search", "nav_search"),
+    BottomNavItem(Screen.AskAI, Icons.Default.Face, "Ask AI", "ask_ai_tab"),
     BottomNavItem(Screen.Favorites, Icons.Default.Favorite, "Favorites", "nav_favorites"),
     BottomNavItem(Screen.Cart, Icons.Default.ShoppingCart, "Cart", "nav_cart"),
     BottomNavItem(Screen.Profile, Icons.Default.Person, "Profile", "nav_profile")
@@ -109,6 +113,7 @@ fun AppNavigation() {
         Screen.Home.route -> Screen.Home.title
         Screen.Search.route -> Screen.Search.title
         Screen.Favorites.route -> Screen.Favorites.title
+        Screen.AskAI.route -> Screen.AskAI.title
         Screen.Cart.route -> Screen.Cart.title
         Screen.Profile.route -> Screen.Profile.title
         Screen.Login.route -> Screen.Login.title
@@ -228,6 +233,13 @@ fun AppNavigation() {
             }
             composable(Screen.Search.route) {
                 SearchScreen(
+                    onProductClick = { productId ->
+                        navController.navigate(Screen.ProductDetail.createRoute(productId))
+                    }
+                )
+            }
+            composable(Screen.AskAI.route) {
+                AskAIScreen(
                     onProductClick = { productId ->
                         navController.navigate(Screen.ProductDetail.createRoute(productId))
                     }

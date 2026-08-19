@@ -45,19 +45,42 @@ if [ -d "$HOME/.sdkman" ]; then
     source "$HOME/.sdkman/bin/sdkman-init.sh"
 else
     echo -e "${YELLOW}→${NC} Installing SDKMAN..."
-    curl -s "https://get.sdkman.io" | bash
+    # SDKMAN requires Bash 4+; macOS ships Bash 3.2
+    if [[ "${BASH_VERSINFO[0]}" -lt 4 ]]; then
+        echo -e "${YELLOW}→${NC} System Bash is too old for SDKMAN. Installing modern Bash via Homebrew..."
+        brew install bash
+        BREW_BASH="$(brew --prefix)/bin/bash"
+        echo -e "${YELLOW}→${NC} Re-running SDKMAN install under $BREW_BASH..."
+        curl -s "https://get.sdkman.io" | "$BREW_BASH"
+    else
+        curl -s "https://get.sdkman.io" | bash
+    fi
     source "$HOME/.sdkman/bin/sdkman-init.sh"
     echo -e "${GREEN}✓${NC} SDKMAN installed"
 fi
 
-if sdk list java | grep -q "installed.*17.*tem"; then
+# SDKMAN commands require Bash 4+; run them via Homebrew bash if needed
+BREW_BASH="${BREW_BASH:-bash}"
+if [[ "${BASH_VERSINFO[0]}" -lt 4 ]] && [ -x "$(brew --prefix)/bin/bash" ]; then
+    BREW_BASH="$(brew --prefix)/bin/bash"
+fi
+
+run_sdk() {
+    "$BREW_BASH" -c "source \$HOME/.sdkman/bin/sdkman-init.sh && $*"
+}
+
+if run_sdk "sdk list java 2>/dev/null" | grep -q "installed.*17.*tem"; then
     echo -e "${GREEN}✓${NC} Java 17 (Temurin) is already installed"
 else
     echo -e "${YELLOW}→${NC} Installing Java 17 (Temurin)..."
-    sdk install java 17.0.13-tem || sdk install java 17.0.12-tem || sdk install java 17.0.11-tem
+    run_sdk "sdk install java 17.0.13-tem || sdk install java 17.0.12-tem || sdk install java 17.0.11-tem"
     echo -e "${GREEN}✓${NC} Java 17 installed"
 fi
-sdk use java 17.0.13-tem 2>/dev/null || sdk use java 17.0.12-tem 2>/dev/null || sdk use java 17.0.11-tem 2>/dev/null
+run_sdk "sdk use java 17.0.13-tem 2>/dev/null || sdk use java 17.0.12-tem 2>/dev/null || sdk use java 17.0.11-tem 2>/dev/null"
+
+# Set JAVA_HOME for this script session
+export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 echo ""
 
@@ -65,13 +88,15 @@ echo ""
 # 3. Gradle
 # =====================
 echo "--- Step 3: Gradle ---"
-if sdk list gradle | grep -q "installed.*8.7"; then
+if run_sdk "sdk list gradle 2>/dev/null" | grep -q "installed.*8.7"; then
     echo -e "${GREEN}✓${NC} Gradle 8.7 is already installed"
 else
     echo -e "${YELLOW}→${NC} Installing Gradle 8.7..."
-    sdk install gradle 8.7
+    run_sdk "sdk install gradle 8.7"
     echo -e "${GREEN}✓${NC} Gradle 8.7 installed"
 fi
+export GRADLE_HOME="$HOME/.sdkman/candidates/gradle/current"
+export PATH="$GRADLE_HOME/bin:$PATH"
 echo ""
 
 # =====================
@@ -168,8 +193,8 @@ echo ""
 
 echo -e "${YELLOW}→${NC} Testing Android build..."
 cd "$PROJECT_ROOT/android"
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk use java 17.0.13-tem 2>/dev/null || sdk use java 17.0.12-tem 2>/dev/null || sdk use java 17.0.11-tem 2>/dev/null
+export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+export PATH="$JAVA_HOME/bin:$HOME/.sdkman/candidates/gradle/current/bin:$PATH"
 if ./gradlew assembleDebug --no-daemon 2>&1 | tail -3; then
     echo -e "${GREEN}✓${NC} Android build successful"
 else

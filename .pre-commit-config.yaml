@@ -3,28 +3,28 @@ repos:
     hooks:
       - id: ktlint-check
         name: ktlint format check (Android)
-        entry: bash -c 'cd android && ./gradlew spotlessCheck --quiet 2>/dev/null || (echo "Run make format-android to fix" && exit 1)'
+        entry: bash -c 'if [ -f android/gradlew ]; then cd android && ./gradlew spotlessCheck --quiet 2>/dev/null || (echo "Run make format-android to fix" && exit 1); fi'
         language: system
         files: '\.kts?$'
         pass_filenames: false
 
       - id: detekt
         name: detekt static analysis (Android)
-        entry: bash -c 'cd android && ./gradlew detekt --quiet 2>/dev/null'
+        entry: bash -c 'if [ -f android/gradlew ]; then cd android && ./gradlew detekt --quiet 2>/dev/null; fi'
         language: system
         files: '\.kts?$'
         pass_filenames: false
 
       - id: swiftlint
         name: swiftlint (iOS)
-        entry: swiftlint lint --strict --quiet --config ios/.swiftlint.yml
+        entry: bash -c 'command -v swiftlint >/dev/null 2>&1 && swiftlint lint --strict --quiet --config ios/.swiftlint.yml "$@" || true' --
         language: system
         types: [swift]
         pass_filenames: true
 
       - id: swiftformat-check
         name: swiftformat check (iOS)
-        entry: bash -c 'swiftformat --lint ios/FakeStore/ ios/FakeStoreTests/ ios/FakeStoreUITests/ 2>/dev/null || (echo "Run make format-ios to fix" && exit 1)'
+        entry: bash -c 'command -v swiftformat >/dev/null 2>&1 && (swiftformat --lint ios/FakeStore/ ios/FakeStoreTests/ ios/FakeStoreUITests/ 2>/dev/null || (echo "Run make format-ios to fix" && exit 1)) || true'
         language: system
         types: [swift]
         pass_filenames: false

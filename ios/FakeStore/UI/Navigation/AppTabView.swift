@@ -36,6 +36,15 @@ struct AppTabView: View {
             }
             .accessibilityIdentifier("tab_favorites")
 
+            AskAIView(
+                productRepository: productRepository,
+                favoriteRepository: favoriteRepository
+            )
+            .tabItem {
+                Label("Ask AI", systemImage: "sparkles")
+            }
+            .accessibilityIdentifier("tab_ask_ai")
+
             CartView(orderRepository: orderRepository)
                 .tabItem {
                     Label("Cart", systemImage: "cart")
