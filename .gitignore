@@ -1,0 +1,100 @@
+# =====================
+# Android
+# =====================
+android/.gradle/
+android/build/
+android/app/build/
+android/benchmark/build/
+android/local.properties
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+
+# Keystore (release only — debug keystore is committed)
+android/keystore/release.jks
+android/keystore/release.keystore
+
+# Room schema exports
+android/app/schemas/
+
+# =====================
+# iOS
+# =====================
+ios/DerivedData/
+ios/build/
+ios/Pods/
+ios/.symlinks/
+ios/FakeStore.xcodeproj/xcuserdata/
+ios/FakeStore.xcodeproj/project.xcworkspace/xcuserdata/
+ios/*.xcuserstate
+ios/fastlane/report.xml
+ios/fastlane/Preview.html
+ios/fastlane/screenshots/
+ios/fastlane/test_output/
+
+# Swift Package Manager
+ios/.build/
+ios/.swiftpm/
+
+# Xcode
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+xcuserdata/
+
+# =====================
+# IDE
+# =====================
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.vscode/
+
+# =====================
+# OS
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# Environment & Secrets
+# =====================
+.env
+.env.*
+*.jks
+*.keystore
+!android/keystore/debug.keystore
+google-services.json
+GoogleService-Info.plist
+
+# =====================
+# Dependencies
+# =====================
+node_modules/
+vendor/
+
+# =====================
+# Build Artifacts
+# =====================
+*.apk
+*.aab
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# =====================
+# Coverage & Reports
+# =====================
+coverage/
+*.xcresult
+jacoco/
+test-results/
+
+# =====================
+# Claude Code
+# =====================
+.claude/settings.local.json

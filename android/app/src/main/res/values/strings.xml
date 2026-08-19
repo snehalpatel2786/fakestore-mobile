@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FakeStore</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_search">Search</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">FakeStore</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_featured_products">Featured Products</string>
+    <string name="home_all_products">All Products</string>
+    <string name="home_see_all">See All</string>
+
+    <!-- Product Detail Screen -->
+    <string name="product_detail_title">Product Details</string>
+    <string name="product_add_to_cart">Add to Cart</string>
+    <string name="product_added_to_cart">Added to cart</string>
+    <string name="product_description">Description</string>
+    <string name="product_rating">Rating</string>
+    <string name="product_reviews">%d reviews</string>
+    <string name="product_category">Category</string>
+
+    <!-- Cart Screen -->
+    <string name="cart_title">Shopping Cart</string>
+    <string name="cart_empty">Your cart is empty</string>
+    <string name="cart_empty_message">Browse products and add items to your cart</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_checkout">Proceed to Checkout</string>
+    <string name="cart_remove_item">Remove</string>
+    <string name="cart_clear">Clear Cart</string>
+    <string name="cart_item_quantity">Qty: %d</string>
+
+    <!-- Checkout Screen -->
+    <string name="checkout_title">Checkout</string>
+    <string name="checkout_shipping_address">Shipping Address</string>
+    <string name="checkout_address_hint">Enter your shipping address</string>
+    <string name="checkout_order_summary">Order Summary</string>
+    <string name="checkout_place_order">Place Order</string>
+    <string name="checkout_subtotal">Subtotal</string>
+    <string name="checkout_shipping">Shipping</string>
+    <string name="checkout_free_shipping">Free</string>
+    <string name="checkout_order_total">Order Total</string>
+    <string name="checkout_success">Order placed successfully!</string>
+
+    <!-- Favorites Screen -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_empty">No favorites yet</string>
+    <string name="favorites_empty_message">Tap the heart icon on products to add them here</string>
+    <string name="favorites_remove">Remove from favorites</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_login">Log In</string>
+    <string name="auth_register">Register</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_first_name">First Name</string>
+    <string name="auth_last_name">Last Name</string>
+    <string name="auth_phone">Phone</string>
+    <string name="auth_no_account">Don\'t have an account?</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_login_error">Login failed. Please try again.</string>
+    <string name="auth_register_error">Registration failed. Please try again.</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_login_prompt">Log in to view your profile</string>
+    <string name="profile_logout">Log Out</string>
+    <string name="profile_my_orders">My Orders</string>
+    <string name="profile_my_favorites">My Favorites</string>
+    <string name="profile_settings">Settings</string>
+
+    <!-- Orders Screen -->
+    <string name="orders_title">My Orders</string>
+    <string name="orders_empty">No orders yet</string>
+    <string name="orders_empty_message">Your order history will appear here</string>
+    <string name="orders_items">%d items</string>
+    <string name="orders_status_pending">Pending</string>
+    <string name="orders_status_confirmed">Confirmed</string>
+    <string name="orders_status_shipped">Shipped</string>
+    <string name="orders_status_delivered">Delivered</string>
+    <string name="orders_status_cancelled">Cancelled</string>
+
+    <!-- Search Screen -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search products…</string>
+    <string name="search_no_results">No results found</string>
+    <string name="search_no_results_message">Try a different search term</string>
+
+    <!-- Common -->
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="price_format">$%.2f</string>
+    <string name="browse_products">Browse Products</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_theme_primary">#FF6200EE</color>
+    <color name="md_theme_onPrimary">#FFFFFFFF</color>
+    <color name="md_theme_primaryContainer">#FFBB86FC</color>
+    <color name="md_theme_onPrimaryContainer">#FF21005E</color>
+    <color name="md_theme_secondary">#FF03DAC6</color>
+    <color name="md_theme_onSecondary">#FF000000</color>
+</resources>
