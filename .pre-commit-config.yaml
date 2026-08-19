@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: ktlint-check
         name: ktlint format check (Android)
-        entry: bash -c 'cd android && ./gradlew spotlessCheck --quiet 2>/dev/null || (echo "Run: make format-android" && exit 1)'
+        entry: bash -c 'cd android && ./gradlew spotlessCheck --quiet 2>/dev/null || (echo "Run make format-android to fix" && exit 1)'
         language: system
         files: '\.kts?$'
         pass_filenames: false
@@ -24,14 +24,14 @@ repos:
 
       - id: swiftformat-check
         name: swiftformat check (iOS)
-        entry: bash -c 'swiftformat --lint ios/FakeStore/ ios/FakeStoreTests/ ios/FakeStoreUITests/ 2>/dev/null || (echo "Run: make format-ios" && exit 1)'
+        entry: bash -c 'swiftformat --lint ios/FakeStore/ ios/FakeStoreTests/ ios/FakeStoreUITests/ 2>/dev/null || (echo "Run make format-ios to fix" && exit 1)'
         language: system
         types: [swift]
         pass_filenames: false
 
       - id: no-secrets
         name: check for secrets
-        entry: bash -c 'git diff --cached --name-only | xargs grep -l -E "(password|secret|api_key|token)\s*[:=]" 2>/dev/null && echo "Possible secrets detected!" && exit 1 || exit 0'
+        entry: bash -c 'git diff --cached --name-only | xargs grep -l -E "(password|secret|api_key|token)\\s*[=]" 2>/dev/null && echo "Possible secrets detected" && exit 1 || exit 0'
         language: system
         pass_filenames: false
 

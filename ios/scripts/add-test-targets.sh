@@ -15,7 +15,9 @@ IOS_DIR="$(dirname "$SCRIPT_DIR")"
 
 if ! gem list xcodeproj -i &>/dev/null; then
     echo "Installing xcodeproj gem..."
-    gem install xcodeproj
+    gem install xcodeproj --user-install
+    GEM_USER_DIR="$(ruby -e 'puts Gem.user_dir')/bin"
+    export PATH="$GEM_USER_DIR:$PATH"
 fi
 
 ruby - "$IOS_DIR" <<'RUBY'
