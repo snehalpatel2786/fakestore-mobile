@@ -11,9 +11,9 @@ class AuthViewModel {
     var registerPassword = ""
     var registerPhone = ""
 
-    private let authRepository: AuthRepository
+    private let authRepository: any AuthRepositoryProtocol
 
-    init(authRepository: AuthRepository) {
+    init(authRepository: any AuthRepositoryProtocol) {
         self.authRepository = authRepository
     }
 

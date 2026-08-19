@@ -6,7 +6,7 @@ import com.fakestore.app.data.remote.dto.AddressDto
 import com.fakestore.app.data.remote.dto.GeoDto
 import com.fakestore.app.data.remote.dto.NameDto
 import com.fakestore.app.data.remote.dto.UserDto
-import com.fakestore.app.data.repository.AuthRepository
+import com.fakestore.app.data.repository.IAuthRepository
 import com.fakestore.app.domain.model.User
 import com.fakestore.app.util.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,7 +18,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: IAuthRepository
 ) : ViewModel() {
 
     private val _username = MutableStateFlow("")

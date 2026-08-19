@@ -2,9 +2,9 @@ import Foundation
 
 @Observable
 class OrderHistoryViewModel {
-    private let orderRepository: OrderRepository
+    private let orderRepository: any OrderRepositoryProtocol
 
-    init(orderRepository: OrderRepository) {
+    init(orderRepository: any OrderRepositoryProtocol) {
         self.orderRepository = orderRepository
     }
 

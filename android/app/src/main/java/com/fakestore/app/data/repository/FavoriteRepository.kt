@@ -11,23 +11,32 @@ import javax.inject.Singleton
 @Singleton
 class FavoriteRepository @Inject constructor(
     private val favoriteDao: FavoriteDao
-) {
-    fun getFavorites(): Flow<List<Int>> {
+) : IFavoriteRepository {
+
+    override fun getFavorites(): Flow<List<Int>> {
         return favoriteDao.getAll().map { entities ->
             entities.map { it.productId }
         }
     }
 
-    fun isFavorite(productId: Int): Flow<Boolean> {
+    override fun isFavorite(productId: Int): Flow<Boolean> {
         return favoriteDao.isFavorite(productId)
     }
 
-    suspend fun toggleFavorite(productId: Int) {
+    override suspend fun toggleFavorite(productId: Int) {
         val currentlyFavorite = favoriteDao.isFavorite(productId).first()
         if (currentlyFavorite) {
             favoriteDao.delete(productId)
         } else {
             favoriteDao.insert(FavoriteEntity(productId = productId))
         }
+    }
+
+    override suspend fun addFavorite(productId: Int) {
+        favoriteDao.insert(FavoriteEntity(productId = productId))
+    }
+
+    override suspend fun removeFavorite(productId: Int) {
+        favoriteDao.delete(productId)
     }
 }

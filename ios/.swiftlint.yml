@@ -1,0 +1,70 @@
+disabled_rules:
+  - trailing_comma
+  - todo
+  - nesting
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - closure_spacing
+  - overridden_super_call
+  - sorted_imports
+  - vertical_whitespace_closing_braces
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - empty_collection_literal
+  - first_where
+  - last_where
+  - modifier_order
+  - unavailable_function
+  - unowned_variable_capture
+
+excluded:
+  - DerivedData
+  - build
+  - Pods
+  - .build
+  - FakeStoreTests/__Snapshots__
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 400
+  error: 500
+
+function_body_length:
+  warning: 50
+  error: 80
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  excluded:
+    - id
+    - x
+    - y
+    - i
+    - to
+
+type_name:
+  excluded:
+    - DTO
+
+line_length:
+  warning: 120
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+large_tuple:
+  warning: 4
+  error: 5
+
+cyclomatic_complexity:
+  warning: 15
+  error: 25
+
+reporter: "xcode"

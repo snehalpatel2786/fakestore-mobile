@@ -2,8 +2,8 @@ package com.fakestore.app.ui.screens.checkout
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fakestore.app.data.repository.CartRepository
-import com.fakestore.app.data.repository.OrderRepository
+import com.fakestore.app.data.repository.ICartRepository
+import com.fakestore.app.data.repository.IOrderRepository
 import com.fakestore.app.domain.model.CartItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -15,8 +15,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CheckoutViewModel @Inject constructor(
-    private val cartRepository: CartRepository,
-    private val orderRepository: OrderRepository
+    private val cartRepository: ICartRepository,
+    private val orderRepository: IOrderRepository
 ) : ViewModel() {
 
     private val _street = MutableStateFlow("")

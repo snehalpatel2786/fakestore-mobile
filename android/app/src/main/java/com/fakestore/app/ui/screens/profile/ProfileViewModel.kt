@@ -3,8 +3,7 @@ package com.fakestore.app.ui.screens.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fakestore.app.data.remote.FakeStoreApi
-import com.fakestore.app.data.repository.AuthRepository
-import com.fakestore.app.data.repository.ProductRepository
+import com.fakestore.app.data.repository.IAuthRepository
 import com.fakestore.app.domain.model.User
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,8 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    private val authRepository: AuthRepository,
-    private val productRepository: ProductRepository,
+    private val authRepository: IAuthRepository,
     private val api: FakeStoreApi
 ) : ViewModel() {
 

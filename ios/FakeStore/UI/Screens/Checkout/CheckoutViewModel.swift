@@ -13,10 +13,10 @@ class CheckoutViewModel {
     var errorMessage: String?
     var placedOrder: Order?
 
-    private let cartRepository: CartRepository
-    private let orderRepository: OrderRepository
+    private let cartRepository: any CartRepositoryProtocol
+    private let orderRepository: any OrderRepositoryProtocol
 
-    init(cartRepository: CartRepository, orderRepository: OrderRepository) {
+    init(cartRepository: any CartRepositoryProtocol, orderRepository: any OrderRepositoryProtocol) {
         self.cartRepository = cartRepository
         self.orderRepository = orderRepository
     }

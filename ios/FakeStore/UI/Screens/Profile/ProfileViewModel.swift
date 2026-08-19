@@ -2,9 +2,9 @@ import Foundation
 
 @Observable
 class ProfileViewModel {
-    private let authRepository: AuthRepository
+    private let authRepository: any AuthRepositoryProtocol
 
-    init(authRepository: AuthRepository) {
+    init(authRepository: any AuthRepositoryProtocol) {
         self.authRepository = authRepository
     }
 

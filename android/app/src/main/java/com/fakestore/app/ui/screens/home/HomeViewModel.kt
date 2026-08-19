@@ -2,8 +2,8 @@ package com.fakestore.app.ui.screens.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fakestore.app.data.repository.FavoriteRepository
-import com.fakestore.app.data.repository.ProductRepository
+import com.fakestore.app.data.repository.IFavoriteRepository
+import com.fakestore.app.data.repository.IProductRepository
 import com.fakestore.app.domain.model.Product
 import com.fakestore.app.util.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,8 +15,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val productRepository: ProductRepository,
-    private val favoriteRepository: FavoriteRepository
+    private val productRepository: IProductRepository,
+    private val favoriteRepository: IFavoriteRepository
 ) : ViewModel() {
 
     private val _products = MutableStateFlow<Result<List<Product>>>(Result.Loading)

@@ -38,7 +38,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.fakestore.app.data.repository.CartRepository
+import com.fakestore.app.data.repository.ICartRepository
 import com.fakestore.app.ui.screens.auth.LoginScreen
 import com.fakestore.app.ui.screens.auth.RegisterScreen
 import com.fakestore.app.ui.screens.cart.CartScreen
@@ -77,10 +77,9 @@ data class BottomNavItem(
 
 @HiltViewModel
 class NavViewModel @Inject constructor(
-    cartRepository: CartRepository
+    cartRepository: ICartRepository
 ) : ViewModel() {
-    val cartItemCount = cartRepository.getCartItems()
-        .map { items -> items.sumOf { it.quantity } }
+    val cartItemCount = cartRepository.getCartItemCount()
 }
 
 private val bottomNavItems = listOf(

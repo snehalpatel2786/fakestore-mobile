@@ -2,8 +2,8 @@ package com.fakestore.app.ui.screens.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fakestore.app.data.repository.FavoriteRepository
-import com.fakestore.app.data.repository.ProductRepository
+import com.fakestore.app.data.repository.IFavoriteRepository
+import com.fakestore.app.data.repository.IProductRepository
 import com.fakestore.app.domain.model.Product
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,8 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
-    private val favoriteRepository: FavoriteRepository,
-    private val productRepository: ProductRepository
+    private val favoriteRepository: IFavoriteRepository,
+    private val productRepository: IProductRepository
 ) : ViewModel() {
 
     private val _favoriteProducts = MutableStateFlow<List<Product>>(emptyList())

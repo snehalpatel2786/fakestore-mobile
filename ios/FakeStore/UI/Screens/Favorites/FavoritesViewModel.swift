@@ -2,10 +2,10 @@ import Foundation
 
 @Observable
 class FavoritesViewModel {
-    private let productRepository: ProductRepository
-    private let favoriteRepository: FavoriteRepository
+    private let productRepository: any ProductRepositoryProtocol
+    private let favoriteRepository: any FavoriteRepositoryProtocol
 
-    init(productRepository: ProductRepository, favoriteRepository: FavoriteRepository) {
+    init(productRepository: any ProductRepositoryProtocol, favoriteRepository: any FavoriteRepositoryProtocol) {
         self.productRepository = productRepository
         self.favoriteRepository = favoriteRepository
     }

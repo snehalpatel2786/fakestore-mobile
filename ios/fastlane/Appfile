@@ -1,0 +1,5 @@
+app_identifier("com.fakestore.app")
+
+# Apple ID and team info — configure per environment
+# apple_id("your@email.com")
+# team_id("TEAM_ID")

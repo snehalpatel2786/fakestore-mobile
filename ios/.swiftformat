@@ -1,0 +1,13 @@
+--indent 4
+--allman false
+--self remove
+--importgrouping testable-bottom
+--trimwhitespace always
+--wraparguments before-first
+--wrapcollections before-first
+--maxwidth 120
+--semicolons never
+--commas always
+--stripunusedargs closure-only
+--ifdef no-indent
+--emptybraces no-space

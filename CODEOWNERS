@@ -1,0 +1,17 @@
+# Code Owners — reviewers auto-assigned on PRs
+
+# Android
+/android/                   @fakestore/android-team
+
+# iOS
+/ios/                       @fakestore/ios-team
+
+# CI/CD and infrastructure
+/.github/                   @fakestore/platform-team
+/Makefile                   @fakestore/platform-team
+/scripts/                   @fakestore/platform-team
+/quality-gates.yml          @fakestore/platform-team
+
+# Shared docs — any team lead
+/CONTRIBUTING.md            @fakestore/tech-leads
+/CODEOWNERS                 @fakestore/tech-leads

@@ -12,13 +12,13 @@ import javax.inject.Singleton
 class AuthRepository @Inject constructor(
     private val api: FakeStoreApi,
     private val sharedPreferences: SharedPreferences
-) {
+) : IAuthRepository {
     companion object {
         private const val KEY_TOKEN = "auth_token"
         private const val KEY_USER_ID = "user_id"
     }
 
-    suspend fun login(username: String, password: String): Result<User> {
+    override suspend fun login(username: String, password: String): Result<User> {
         return try {
             val response = api.login(LoginRequest(username, password))
             sharedPreferences.edit().putString(KEY_TOKEN, response.token).apply()
@@ -34,7 +34,7 @@ class AuthRepository @Inject constructor(
         }
     }
 
-    suspend fun register(user: UserDto): Result<User> {
+    override suspend fun register(user: UserDto): Result<User> {
         return try {
             val registeredUser = api.registerUser(user)
             Result.success(registeredUser.toDomain())
@@ -43,19 +43,19 @@ class AuthRepository @Inject constructor(
         }
     }
 
-    fun isLoggedIn(): Boolean {
+    override fun isLoggedIn(): Boolean {
         return sharedPreferences.getString(KEY_TOKEN, null) != null
     }
 
-    fun getToken(): String? {
+    override fun getToken(): String? {
         return sharedPreferences.getString(KEY_TOKEN, null)
     }
 
-    fun logout() {
+    override fun logout() {
         sharedPreferences.edit().clear().apply()
     }
 
-    fun getUserId(): Int? {
+    override fun getUserId(): Int? {
         val id = sharedPreferences.getInt(KEY_USER_ID, -1)
         return if (id != -1) id else null
     }

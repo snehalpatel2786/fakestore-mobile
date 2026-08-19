@@ -11,16 +11,16 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class CartRepository @Inject constructor() {
+class CartRepository @Inject constructor() : ICartRepository {
 
     private val _cartItems = MutableStateFlow<List<CartItem>>(emptyList())
-    val cartItems: StateFlow<List<CartItem>> = _cartItems.asStateFlow()
+    override val cartItems: StateFlow<List<CartItem>> = _cartItems.asStateFlow()
 
-    fun getCartItemCount(): Flow<Int> {
+    override fun getCartItemCount(): Flow<Int> {
         return _cartItems.map { items -> items.sumOf { it.quantity } }
     }
 
-    fun addToCart(product: Product) {
+    override fun addToCart(product: Product) {
         val currentItems = _cartItems.value.toMutableList()
         val existingIndex = currentItems.indexOfFirst { it.product.id == product.id }
         if (existingIndex != -1) {
@@ -32,13 +32,13 @@ class CartRepository @Inject constructor() {
         _cartItems.value = currentItems
     }
 
-    fun removeFromCart(productId: Int) {
+    override fun removeFromCart(productId: Int) {
         val currentItems = _cartItems.value.toMutableList()
         currentItems.removeAll { it.product.id == productId }
         _cartItems.value = currentItems
     }
 
-    fun updateQuantity(productId: Int, quantity: Int) {
+    override fun updateQuantity(productId: Int, quantity: Int) {
         if (quantity <= 0) {
             removeFromCart(productId)
             return
@@ -51,11 +51,11 @@ class CartRepository @Inject constructor() {
         }
     }
 
-    fun clearCart() {
+    override fun clearCart() {
         _cartItems.value = emptyList()
     }
 
-    fun getCartTotal(): Double {
+    override fun getCartTotal(): Double {
         return _cartItems.value.sumOf { it.product.price * it.quantity }
     }
 }

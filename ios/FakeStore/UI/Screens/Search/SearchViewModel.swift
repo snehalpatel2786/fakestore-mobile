@@ -5,9 +5,9 @@ class SearchViewModel {
     var searchText = ""
     var selectedCategory: String? = nil
 
-    private let productRepository: ProductRepository
+    private let productRepository: any ProductRepositoryProtocol
 
-    init(productRepository: ProductRepository) {
+    init(productRepository: any ProductRepositoryProtocol) {
         self.productRepository = productRepository
     }
 

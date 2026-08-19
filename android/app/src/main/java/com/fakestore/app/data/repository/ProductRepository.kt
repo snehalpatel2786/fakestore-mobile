@@ -8,10 +8,10 @@ import javax.inject.Singleton
 @Singleton
 class ProductRepository @Inject constructor(
     private val api: FakeStoreApi
-) {
+) : IProductRepository {
     private var cachedProducts: List<Product>? = null
 
-    suspend fun getProducts(forceRefresh: Boolean = false): List<Product> {
+    override suspend fun getProducts(forceRefresh: Boolean): List<Product> {
         if (!forceRefresh && cachedProducts != null) {
             return cachedProducts!!
         }
@@ -20,16 +20,16 @@ class ProductRepository @Inject constructor(
         return products
     }
 
-    suspend fun getProduct(id: Int): Product {
+    override suspend fun getProduct(id: Int): Product {
         cachedProducts?.find { it.id == id }?.let { return it }
         return api.getProduct(id).toDomain()
     }
 
-    suspend fun getCategories(): List<String> {
+    override suspend fun getCategories(): List<String> {
         return api.getCategories()
     }
 
-    suspend fun getProductsByCategory(category: String): List<Product> {
+    override suspend fun getProductsByCategory(category: String): List<Product> {
         return api.getProductsByCategory(category).map { it.toDomain() }
     }
 }

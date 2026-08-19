@@ -1,0 +1,51 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Run unit tests"
+  lane :test do
+    scan(
+      scheme: "FakeStore",
+      destination: "platform=iOS Simulator,name=iPhone 16",
+      clean: true,
+      code_coverage: true,
+      output_types: "junit",
+      output_directory: "fastlane/test_output"
+    )
+  end
+
+  desc "Run UI tests"
+  lane :ui_test do
+    scan(
+      scheme: "FakeStoreUITests",
+      destination: "platform=iOS Simulator,name=iPhone 16",
+      clean: true
+    )
+  end
+
+  desc "Build the app for simulator"
+  lane :build do
+    build_app(
+      scheme: "FakeStore",
+      destination: "generic/platform=iOS Simulator",
+      skip_codesigning: true,
+      skip_archive: true
+    )
+  end
+
+  desc "Run SwiftLint"
+  lane :lint do
+    swiftlint(
+      mode: :lint,
+      config_file: ".swiftlint.yml",
+      strict: true,
+      raise_if_swiftlint_error: true
+    )
+  end
+
+  desc "Full quality check"
+  lane :quality do
+    lint
+    test
+    build
+  end
+end

@@ -57,10 +57,10 @@ private fun CartItemSerializable.toDomain() = CartItem(
 @Singleton
 class OrderRepository @Inject constructor(
     private val orderDao: OrderDao
-) {
+) : IOrderRepository {
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun placeOrder(
+    override suspend fun placeOrder(
         items: List<CartItem>,
         totalAmount: Double,
         shippingAddress: String
@@ -89,7 +89,7 @@ class OrderRepository @Inject constructor(
         )
     }
 
-    fun getOrders(): Flow<List<Order>> {
+    override fun getOrders(): Flow<List<Order>> {
         return orderDao.getAll().map { entities ->
             entities.map { entity ->
                 val items = json.decodeFromString<List<CartItemSerializable>>(entity.itemsJson)

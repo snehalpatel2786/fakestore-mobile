@@ -2,7 +2,7 @@ package com.fakestore.app.ui.screens.orders
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fakestore.app.data.repository.OrderRepository
+import com.fakestore.app.data.repository.IOrderRepository
 import com.fakestore.app.domain.model.Order
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class OrderHistoryViewModel @Inject constructor(
-    private val orderRepository: OrderRepository
+    private val orderRepository: IOrderRepository
 ) : ViewModel() {
 
     private val _orders = MutableStateFlow<List<Order>>(emptyList())

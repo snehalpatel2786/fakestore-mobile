@@ -1,0 +1,33 @@
+# Quality Gates Configuration
+# These thresholds are enforced in CI and locally via `make quality-check`
+
+coverage:
+  android:
+    minimum_overall: 40     # Ramp: 40 → 60 → 80 over time
+    minimum_changed_files: 60
+    per_package:
+      repository: 60
+      viewmodel: 50
+      domain: 80
+  ios:
+    minimum_overall: 40
+    minimum_changed_files: 60
+
+lint:
+  android:
+    detekt_critical: 0      # Zero tolerance for critical issues
+    android_lint_error: 0
+    ktlint_violations: 0
+  ios:
+    swiftlint_error: 0
+    swiftlint_warning_max: 20  # Allow some warnings during ramp-up
+
+tests:
+  all_must_pass: true
+  minimum_test_count:
+    android: 20
+    ios: 15
+
+build:
+  must_succeed: true
+  warnings_as_errors_in_ci: true

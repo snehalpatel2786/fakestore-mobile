@@ -3,9 +3,9 @@ package com.fakestore.app.ui.screens.productdetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fakestore.app.data.repository.CartRepository
-import com.fakestore.app.data.repository.FavoriteRepository
-import com.fakestore.app.data.repository.ProductRepository
+import com.fakestore.app.data.repository.ICartRepository
+import com.fakestore.app.data.repository.IFavoriteRepository
+import com.fakestore.app.data.repository.IProductRepository
 import com.fakestore.app.domain.model.Product
 import com.fakestore.app.util.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,9 +17,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProductDetailViewModel @Inject constructor(
-    private val productRepository: ProductRepository,
-    private val cartRepository: CartRepository,
-    private val favoriteRepository: FavoriteRepository,
+    private val productRepository: IProductRepository,
+    private val cartRepository: ICartRepository,
+    private val favoriteRepository: IFavoriteRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 

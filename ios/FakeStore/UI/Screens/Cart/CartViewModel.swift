@@ -2,9 +2,9 @@ import Foundation
 
 @Observable
 class CartViewModel {
-    private let cartRepository: CartRepository
+    private let cartRepository: any CartRepositoryProtocol
 
-    init(cartRepository: CartRepository) {
+    init(cartRepository: any CartRepositoryProtocol) {
         self.cartRepository = cartRepository
     }
 

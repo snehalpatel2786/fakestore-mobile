@@ -1,0 +1,144 @@
+name: Main Branch CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # ==========================================
+  # Android — Full Test Suite
+  # ==========================================
+  android-full:
+    name: Android Full Suite
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        api-level: [34]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Lint
+        working-directory: android
+        run: ./gradlew detekt spotlessCheck lint
+
+      - name: Run Unit Tests with Coverage
+        working-directory: android
+        run: ./gradlew testDebugUnitTest jacocoTestReport
+
+      - name: Verify Coverage Thresholds
+        working-directory: android
+        run: ./gradlew jacocoTestCoverageVerification
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload All Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports-api${{ matrix.api-level }}
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+
+  # ==========================================
+  # iOS — Full Test Suite
+  # ==========================================
+  ios-full:
+    name: iOS Full Suite
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Install SwiftLint
+        run: brew install swiftlint
+
+      - name: Run SwiftLint
+        working-directory: ios
+        run: swiftlint lint --strict
+
+      - name: Run Tests with Coverage
+        working-directory: ios
+        run: |
+          xcodebuild test \
+            -scheme FakeStore \
+            -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+            -enableCodeCoverage YES \
+            -resultBundlePath TestResults.xcresult \
+            -quiet
+
+      - name: Check Coverage Threshold
+        working-directory: ios
+        run: |
+          chmod +x scripts/check-coverage-threshold.sh
+          ./scripts/check-coverage-threshold.sh 40
+
+      - name: Build for Simulator
+        working-directory: ios
+        run: |
+          xcodebuild build \
+            -scheme FakeStore \
+            -destination 'generic/platform=iOS Simulator' \
+            -quiet
+
+      - name: Upload Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-reports
+          path: |
+            ios/TestResults.xcresult
+            ios/coverage.json
+
+  # ==========================================
+  # Android UI Tests (Emulator)
+  # ==========================================
+  android-ui-tests:
+    name: Android Instrumented Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Instrumented Tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: cd android && ./gradlew connectedDebugAndroidTest
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+
+      - name: Upload UI Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-ui-test-results
+          path: android/app/build/reports/androidTests/

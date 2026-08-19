@@ -5,9 +5,9 @@ class HomeViewModel {
     var selectedCategory: String? = nil
     var isLoading = false
 
-    private let productRepository: ProductRepository
+    private let productRepository: any ProductRepositoryProtocol
 
-    init(productRepository: ProductRepository) {
+    init(productRepository: any ProductRepositoryProtocol) {
         self.productRepository = productRepository
     }
 
