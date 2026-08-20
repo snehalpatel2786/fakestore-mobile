@@ -14,4 +14,10 @@ protocol CartRepositoryProtocol: AnyObject {
     func clear()
 }
 
+extension CartRepositoryProtocol {
+    func addItem(_ product: Product) {
+        addItem(product, quantity: 1)
+    }
+}
+
 extension CartRepository: CartRepositoryProtocol {}

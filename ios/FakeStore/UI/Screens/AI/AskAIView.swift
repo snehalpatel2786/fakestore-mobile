@@ -67,7 +67,8 @@ struct AskAIView: View {
 
     @ViewBuilder
     private func chatContent(_ vm: AskAIViewModel) -> some View {
-        VStack(spacing: 0) {
+        @Bindable var bindableVM = vm
+        return VStack(spacing: 0) {
             if vm.messages.isEmpty {
                 emptyState(vm)
             } else {
@@ -79,7 +80,7 @@ struct AskAIView: View {
             }
 
             ChatInputView(
-                text: $vm.inputText,
+                text: $bindableVM.inputText,
                 isProcessing: vm.isProcessing
             ) {
                 Task { await vm.sendMessage() }

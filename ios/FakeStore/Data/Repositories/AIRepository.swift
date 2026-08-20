@@ -16,7 +16,7 @@ class AIRepository: AIRepositoryProtocol {
         cartRepository: any CartRepositoryProtocol,
         favoriteRepository: any FavoriteRepositoryProtocol
     ) {
-        let storedKey = KeychainHelper.get(key: Self.apiKeyKeychainKey) ?? ""
+        let storedKey = KeychainHelper.read(key: Self.apiKeyKeychainKey).flatMap { String(data: $0, encoding: .utf8) } ?? ""
         self.apiService = ClaudeAPIService(apiKey: storedKey)
         self.toolExecutor = AIToolExecutor(
             productRepository: productRepository,
@@ -57,12 +57,15 @@ class AIRepository: AIRepositoryProtocol {
     }
 
     func updateApiKey(_ key: String) {
-        KeychainHelper.save(key: Self.apiKeyKeychainKey, value: key)
+        if let data = key.data(using: .utf8) {
+            KeychainHelper.save(key: Self.apiKeyKeychainKey, data: data)
+        }
         Task { await apiService.updateApiKey(key) }
     }
 
     func hasApiKey() -> Bool {
-        guard let key = KeychainHelper.get(key: Self.apiKeyKeychainKey) else { return false }
+        guard let data = KeychainHelper.read(key: Self.apiKeyKeychainKey),
+              let key = String(data: data, encoding: .utf8) else { return false }
         return !key.isEmpty
     }
 
